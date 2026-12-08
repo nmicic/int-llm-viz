@@ -1,30 +1,10 @@
 # int-llm-viz
 
-An independent, exploratory visualization of the complete small
-[int-llm](https://github.com/nmicic/int-llm) checkpoint `model.mgw` —
-a GPT trained and run entirely in Q16.48 int64 fixed-point arithmetic:
-14,272 weights, 32-dim residual stream, 4 attention heads, 1 layer,
-27-token vocabulary (`a…z` + BOS), 8-position context.
+**Explore all 14,272 weights of MicroGPT and replay its 122 recorded inference steps in a browser.** The trace page recomputes Q16.48 arithmetic using BigInt and checks the logits, key/value cache and sampling decisions against the C reference. Four offline pages cover the weight atlas, inference trace, embedding space and weight explorer. [Open the viewer](https://nmicic.github.io/int-llm-viz/site/index.html) · [Recorded trace](data/trace.json)
 
-Four self-contained offline pages, one exactness contract: every displayed
-number is either bit-exact (BigInt end-to-end, exact terminating decimals)
-or explicitly labeled as float display geometry.
+The checkpoint has one transformer layer, four attention heads, a 32-dimensional residual stream, a 27-token vocabulary and an eight-position context. The weight readouts show exact fixed-point values. The embedding view labels its derived PCA projection. With Node installed, run `node tools/page_check.js site/trace.html` to replay the recorded checks. [C reference](https://github.com/nmicic/int-llm) · [Checkpoint provenance](SOURCE_PROVENANCE.md)
 
-## The int-llm series
-
-This is the fourth repository in the int-llm series:
-
-1. [int-llm](https://github.com/nmicic/int-llm) — the source: a GPT
-   trained and run entirely in Q16.48 int64 arithmetic
-   ([blog post](https://huggingface.co/blog/nmicic/int-llm)).
-2. [int-llm-precision-ladder](https://github.com/nmicic/int-llm-precision-ladder)
-   — descends the fraction-bit ladder from Q16.48
-   ([blog post](https://huggingface.co/blog/nmicic/int-llm-precision-ladder)).
-3. [int-llm-coordinate-permutation](https://github.com/nmicic/int-llm-coordinate-permutation)
-   — permutes internal coordinates coherently across all tensors
-   ([blog post](https://huggingface.co/blog/nmicic/int-llm-coordinate-permutation)).
-4. **int-llm-viz** — this repository: that checkpoint, its recorded
-   trace, and the permutation results made visible, every number exact.
+**Nenad Micic, Belgium** · [LinkedIn](https://be.linkedin.com/in/nenadmicic) · [ORCID](https://orcid.org/0009-0005-6816-8621) · [Citation and BibTeX](citation.md)
 
 ## Viewing
 
@@ -155,7 +135,7 @@ which need the brightness, and identity is never carried by color alone
 
 ## Scope and limits
 
-This is a polished spike for this one checkpoint, not a general framework:
+The pages use the dimensions and recorded inference trace of this checkpoint.
 
 - Page code assumes this model's shape (27 vocab, 1 layer, 4×8 heads,
   8 positions) wherever that made the pages clearer; the assumptions are
@@ -170,6 +150,22 @@ This is a polished spike for this one checkpoint, not a general framework:
   fixed-point inference engine.
 - No semantic claims are made anywhere: the pages state coordinates,
   values, and verified equalities, and stop there.
+
+## Background articles
+
+[Original integer model](https://huggingface.co/blog/nmicic/int-llm) · [Weight precision](https://huggingface.co/blog/nmicic/int-llm-precision-ladder) · [Coordinate permutations](https://huggingface.co/blog/nmicic/int-llm-coordinate-permutation)
+
+## Related int-llm repositories
+
+| Repository | Contribution |
+| --- | --- |
+| [int-llm](https://github.com/nmicic/int-llm) | Provides the Q16.48 C reference for end-to-end MicroGPT training and TinyLlama-1.1B inference. |
+| [int-llm-precision-ladder](https://github.com/nmicic/int-llm-precision-ladder) | Converts TinyLlama to mixed F11/F12 two-byte weights and checks its greedy choices against the Q16.48 reference. |
+| [int-llm-q16-16](https://github.com/nmicic/int-llm-q16-16) | Measures how narrowing parameters, gradients and Adam moments changes MicroGPT training memory and held-out loss. |
+| [int-llm-coordinate-permutation](https://github.com/nmicic/int-llm-coordinate-permutation) | Tests reversible changes to token, neuron, attention-head and residual-coordinate order in Llama checkpoints. |
+| [int-llm-sql](https://github.com/nmicic/int-llm-sql) | Runs integer MicroGPT inference inside SQLite and compares the generated output with the C reference. |
+| [int-llm-postscript](https://github.com/nmicic/int-llm-postscript) | Trains and samples MicroGPT in PostScript, reproducing the integer C checkpoint and training output byte for byte. |
+| [int-llm-brainfuck](https://github.com/nmicic/int-llm-brainfuck) | Generates Brainfuck programs for integer MicroGPT inference and training and records their results against C. |
 
 ## License and provenance
 

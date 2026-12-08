@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use int-llm-viz, please cite this software revision."
+type: software
+title: "Visualizing Q16.48 MicroGPT weights and inference in the browser (int-llm-viz)"
+authors:
+  - family-names: "Mićić"
+    given-names: "Nenad"
+    orcid: "https://orcid.org/0009-0005-6816-8621"
+repository-code: "https://github.com/nmicic/int-llm-viz"
+commit: "505e65235871e319855bd6628378c8884176e402"
+url: "https://github.com/nmicic/int-llm-viz/tree/505e65235871e319855bd6628378c8884176e402"
+license: Apache-2.0
+abstract: >-
+  Four offline browser pages show a 14,272-parameter MicroGPT checkpoint and
+  its inference trace. The browser recomputes 122 recorded steps using BigInt
+  and checks them against the integer C reference. The viewer also displays
+  the weight matrices, residual coordinates and derived PCA projections.
+keywords:
+  - MicroGPT
+  - visualization
+  - BigInt
+  - fixed-point arithmetic
+  - reproducibility
