@@ -4,7 +4,7 @@
 
 The checkpoint has one transformer layer, four attention heads, a 32-dimensional residual stream, a 27-token vocabulary and an eight-position context. The weight readouts show exact fixed-point values. The embedding view labels its derived PCA projection. With Node installed, run `node tools/page_check.js site/trace.html` to replay the recorded checks. [C reference](https://github.com/nmicic/int-llm) · [Checkpoint provenance](SOURCE_PROVENANCE.md)
 
-**Nenad Micic, Belgium** · [LinkedIn](https://be.linkedin.com/in/nenadmicic) · [ORCID](https://orcid.org/0009-0005-6816-8621) · [Citation and BibTeX](citation.md)
+**Nenad Micic, Belgium** · [LinkedIn](https://be.linkedin.com/in/nenadmicic) · [ORCID](https://orcid.org/0009-0005-6816-8621) · [Citation and BibTeX](citation.md) · [All versions on Zenodo](https://doi.org/10.5281/zenodo.25017403)
 
 ## Viewing
 
