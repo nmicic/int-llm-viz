@@ -155,7 +155,9 @@ The pages use the dimensions and recorded inference trace of this checkpoint.
 
 [Original integer model](https://huggingface.co/blog/nmicic/int-llm) · [Weight precision](https://huggingface.co/blog/nmicic/int-llm-precision-ladder) · [Coordinate permutations](https://huggingface.co/blog/nmicic/int-llm-coordinate-permutation)
 
-## Related int-llm repositories
+<a name="related-int-llm-repositories"></a>
+
+## All/Related int-llm repositories
 
 | Repository | Contribution |
 | --- | --- |
@@ -169,6 +171,7 @@ The pages use the dimensions and recorded inference trace of this checkpoint.
 | [int-llm-sql](https://github.com/nmicic/int-llm-sql) | Runs integer MicroGPT inference inside SQLite and compares the generated output with the C reference. |
 | [int-llm-postscript](https://github.com/nmicic/int-llm-postscript) | Trains and samples MicroGPT in PostScript, reproducing the integer C checkpoint and training output byte for byte. |
 | [int-llm-brainfuck](https://github.com/nmicic/int-llm-brainfuck) | Generates Brainfuck programs for integer MicroGPT inference and training and records their results against C. |
+| [int-llm-viz](https://github.com/nmicic/int-llm-viz) | Shows the weights in a browser and replays all 122 recorded MicroGPT inference steps using BigInt. |
 
 ## License and provenance
 
